@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>about page</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.container{
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+gap: 20px;
+}
+.box{
+width: auto;
+height: auto;
+min-height: auto;
+}
+@media (min-width: 768px){
+.hero2-content,#ser{
+max-width: 700px;
+}
+}
+</style>
+</head>
+<body>
+<header id="site-header">
+ <h1 class="site-title">SoftHand Cleaning Service</h1>
+        <!-- Hamburger Icon -->
+        <button id="menu-toggle" aria-label="Open menu">
+            ☰
+        </button>
+    </header>
+
+    <!-- HIDDEN NAVIGATION MENU -->
+    <nav id="side-menu" aria-hidden="true">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="bookingform.html">Booking Form</a></li>
+            <li><a href="apply.html">Apply Now</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+<h1>Our Services</h2>
+
+<h3 id="ser">At SoftHand Cleaning Services, we provide exellent cleaning services to help create healthy and sustainable environments. Our customised cleaning plans are designed to meet your unique needs. Book one of our contractor cleaners today by clicking on ‘Book Us’.</h3>
+
+<section class="container">
+
+<div class="box start">
+    <h3>Commercial Cleaning</h3>
+    <p>At SoftHand Cleaning we derive so much joy in cleaning of offices, retail stores, hotels, etc. This helps maintain a professional appearance.</p>
+    <button class="btn">Book Us</button>
+  </div>
+<div class="box center">
+    <h3>Domestic Cleaning</h3>
+    <p>Regular cleaning of private homes to maintain tidiness and hygiene. Includes vacuuming, mopping and dusting. 
+And general home cleaning</p>
+    <button class="btn">Book Us</button>
+  </div>
+	
+<div class="box end">
+    <h3>General Cleaning</h3>
+    <p>Basic cleaning tasks like vacuuming, mopping, dusting, and surface cleaning for homes & businesses.
+we are open 24/7 and work 7 days a week.</p>
+    <button class="btn">Book Us</button>
+  </div>
+
+<div class="box start">
+    <h3>Mini Cleaning</h3>
+    <p>A lighter but sparkling cleaning session for bathrooms, kitchens, and floors. Perfect for maintenance between deep cleans, always at your service.</p>
+    <button class="btn">Book Us</button>
+  </div>
+
+</section>
+
+<section class="hero2">
+ <div class="hero2-content">
+ <p>Ready to let us handle your cleaning?</p>
+<button>Make a booking</button>
+</div>
+</section>
+<div class="apply">
+<h3>Join us</h3>
+<p>Wants to become a cleaner?</p>
+<hr>
+<button>Apply Now</button>
+<hr>
+</div>
+<footer>&copy; GODWIN O. OMOLADE All Rights Reserved</footer>
+<script src="script.js"></script>
+</body>
+</html>

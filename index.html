@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoftHand Cleaning Service</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* 1️⃣ Reset & basic */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+/* 2️⃣ Page wrapper */
+.page-wrapper {
+  width: 97%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* 3️⃣ Images */
+img, .responsive-img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 4️⃣ Hero sections */
+.hero, .hero2 {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  overflow: hidden;
+  text-align: center;
+}
+
+.hero-content, .hero2-content {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  margin: auto;
+}
+
+/* 5️⃣ Sections (text & services) */
+section {
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+/* First paragraph section */
+.firstp {
+  background-color: #fffaf0;
+  padding: 1rem;
+}
+
+/* Service section */
+.service {
+  background-color: #003366;
+  color: white;
+  padding: 1rem;
+}
+
+.service h2 {
+  margin-bottom: 1rem;
+}
+
+.service ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+
+.service ul li {
+  margin-bottom: 10px;
+}
+
+/* Contact section */
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 1rem;
+}
+
+.contact-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.contact-item i {
+  font-size: 2.5rem;
+  color: #1e3a8a;
+  margin-bottom: 0.5rem;
+}
+
+/* Projects / Testimonials */
+.projects-scroll {
+  display: flex;
+  overflow-x: auto;
+  gap: 16px;
+  padding-bottom: 1rem;
+}
+
+.project-card {
+  flex: 0 0 90%;
+  background-color: #003366;
+  color: white;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+/* Apply section */
+.apply {
+  background-color: rgba(2, 50, 70, 0.7);
+  color: white;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.apply button {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  border-radius: 10px;
+}
+
+/* Footer */
+footer {
+  padding: 1rem;
+  background-color: #003366;
+  color: white;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* 6️⃣ Media queries for larger screens */
+@media (min-width: 768px) {
+  /* Hero content wider */
+  .hero-content, .hero2-content {
+    max-width: 700px;
+  }
+
+  /* Service boxes side by side if you wrap them in .container */
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .box1, .box2, .box3 {
+    width: calc(33% - 20px);
+  }
+
+  /* Contact items in a row */
+  .contact {
+	display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+  .contact-item {
+    flex: 1;
+  }
+
+  /* Projects / Testimonials cards */
+  .project-card {
+    flex: 0 0 350px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .page-wrapper {
+    width: 80%;
+  }
+
+  .hero-content, .hero2-content {
+    max-width: 800px;
+  }
+}
+</style>
+
+
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+/>
+
+</head>
+<body>
+    <!-- HEADER (Sticky later with CSS) -->
+    <header id="site-header">
+ <h1 class="site-title">SoftHand Cleaning Service</h1>
+        <!-- Hamburger Icon -->
+        <button id="menu-toggle" aria-label="Open menu">
+            ☰
+        </button>
+    </header>
+
+    <!-- HIDDEN NAVIGATION MENU -->
+    <nav id="side-menu" aria-hidden="true">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="bookingform.html">Booking Form</a></li>
+            <li><a href="apply.html">Apply Now</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="page-wrapper">
+
+        <!-- HERO SECTION -->
+     <!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-content">
+    <h2>10 Years in Cleaning Service</h2>
+    <p>Your home first.</p>
+    <button>Get a Quote</button>
+  </div>
+</section>
+<section class="firstp">
+<h2>Always Ready to Deliver</h2>
+<p>
+At SoftHand Cleaning Service, we provide reliable and detail-focused cleaning solutions
+for homes, offices, and commercial spaces. Our team is committed to quality, hygiene,
+and customer satisfaction across Ondo State and beyond.
+We delivers professional cleaning with speed, care, and attention to detail. We are committed to excellence in
+every space we clean.
+</p>
+</section>
+<div class="image-container">
+  <img src="image1.png" alt="google.com" class="responsive-img">
+</div>
+
+
+<section class="service">
+<h2>Our services</h2>
+<ul>
+
+<li>Domestic Cleaning</li>
+
+<li>Speasialised Cleaning</li>
+
+<li>Commercial Cleaning</li>
+
+<li>Industrial Cleaning</li>
+
+<li>Waste Removals</li>
+
+<li>House-Keeping</li>
+
+</ul>
+</section>
+<section class="contact">
+  <div class="contact-item">
+    <i class="fa-solid fa-envelope"></i>
+    <p>we understand that nobody likes to wait our response is as fast as flash<br>godwinomolade74@gmail.com</p>
+  </div>
+  <div class="contact-item">
+    <i class="fa-solid fa-phone"></i>
+    <p>You send a direct message, call or send us message on whassap<br>+234 8034948338</p>
+  </div>
+  <div class="contact-item">
+    <i class="fa-solid fa-location-dot"></i>
+    <p>Ondo State, Nigeria</p>
+  </div>
+<div class="contact-item">
+  <i class="fa-solid fa-handshake"></i>
+  <p>Trusted Partnerships<br>
+ we only need to see  the site so we can give a final quote and start the cleaning!</p>
+</div>
+</section>
+<section class="project"">
+  <h2>Testimonials</h2>
+  <p class="projects-note">Swipe to explore →</p>
+
+  <div class="projects-scroll">
+    
+    <div class="project-card">
+      <h3>Ada O.</h3>
+      <p>
+        SoftHand Cleaning Service transformed my home! The team was punctual, thorough, and extremely professional. I couldn’t be happier with the results and will definitely call them again.
+      </p>
+<footer>- Ada, Akure, ondo state</footer>
+    </div>
+
+    <div class="project-card">
+      <h3>Ojo E.</h3>
+      <p>
+        I’ve tried a few cleaning services before, but SoftHand truly stands out. Their attention to detail, friendly staff, and reliable service made my home spotless. I highly recommend them to anyone looking for quality cleaning.
+      </p>
+<footer>- Ojo Emmanuel, osun state</footer>
+    </div>
+
+    <div class="project-card">
+      <h3>Charity Omowaye</h3>
+      <p>
+        I hired SoftHand Cleaning Service for my office, and the difference is incredible. They are consistent, professional, and respectful of our workspace. It’s rare to find such dependable service these days.
+      </p>
+<footer>- charity, Lagos Nigeria</footer>
+    </div>
+
+    <div class="project-card">
+      <h3>Pastor John</h3>
+      <p>
+        SoftHand Cleaning Service helped prepare our church hall for Sunday service, and the results were outstanding. The team was respectful, thorough, and efficient. The space looked immaculate, and our congregation noticed the difference immediately.
+      </p>
+      <footer>- St. Mary’s Church, Akure</footer>
+    </div>
+
+  </div>
+</section>
+<section class="hero2">
+ <div class="hero2-content">
+ <p>Ready to let us handle your cleaning?</p>
+<button>Make a booking</button>
+</div>
+</section>
+<div class="apply">
+<h3>Join us</h3>
+<p>Wants to become a cleaner?</p>
+<hr>
+<button>Apply Now</button>
+<hr>
+</div>
+ </main>
+<footer>&copy; GODWIN O. OMOLADE All Rights Reserved</footer>
+<script src="script.js"></script>
+</body>
+</html>

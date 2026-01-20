@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lerning form</title>
+<link rel="stylesheet" href="style.css">
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+/>
+</head>
+<header id="site-header">
+ <h1 class="site-title">SoftHand Cleaning Service</h1>
+        <!-- Hamburger Icon -->
+        <button id="menu-toggle" aria-label="Open menu">
+            ☰
+        </button>
+    </header>
+
+    <!-- HIDDEN NAVIGATION MENU -->
+    <nav id="side-menu" aria-hidden="true">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="bookingform.html">Booking Form</a></li>
+            <li><a href="apply.html">Apply Now</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+<body>
+
+<form action="#" method="get">
+
+<label for="name">Fullname:</label>
+<input type="text" id="fullname" name="fullname">
+
+<label for="email">email address:</label>
+<input type="email" id="email" name="email">
+
+<label for="number">your number:</label>
+<input type="tel" id="number" name="number"><hr>
+
+<input type="radio" id="male" name="gender" value="male">
+<label for="male">male</label>
+
+<input type="radio" id="female" name="gender" value="female">
+<label for="female">female</label><hr>
+
+
+<input type="checkbox" id="coding" name="interest" value="intrest">
+<label for="coding">conding</label>
+<input type="checkbox" id="music" name="interest" value="music">
+<label for="music">music</label>
+
+<label for="country">country:</label>
+<select id="country" name="country">
+<option value="nigeria">Nigeria</option>
+<option value="ghana">Ghana</option>
+</select>
+<label for="message">What are we doing today?</label>
+<textarea id="message" name="message" rows="4" cols="30"></textarea>
+<div class="btn">
+<button type="submit">register now</button>
+<button type="reset">clear</button>
+</div>
+</form>
+<div class="apply">
+<h3>Join us</h3>
+<p>Wants to become a cleaner?</p>
+<hr>
+<button>Apply Now</button>
+<hr>
+</div>
+<footer>&copy; GODWIN O. OMOLADE All Rights Reserved</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoftHand Cleaning Service</title>
+<style>
+.containerb {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 10px;
+  max-width: 1100px;
+  margin: auto;
+  padding: 0;
+}
+
+.portfolio-item {
+  position: relative;
+}
+
+.portfolio-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+.portfolio-item:hover .overlay {
+  opacity: 1;
+}
+#site-header { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 1rem; background-color: #fffaf0; color: cadetblue; z-index: 1003; /* higher than side-menu */ } .site-title { font-size: 1.2rem; } /* Hamburger button */ #menu-toggle { font-size: 1.5rem; background: none; border: none; color: deepblue; cursor: pointer; z-index: 1004; /* highest so it’s clickable always */ position: relative; /* important to use z-index */ } #side-menu { position: fixed; top: 0; right: -260px; width: 180px; background-color: rgba(2, 50, 70, 0.7); padding: 2rem 1rem; transition: right 0.3s ease; z-index: 2000; /* lower than hamburger and header */ }
+
+
+/* When menu is open */
+#side-menu.open {
+    right: 0;
+}
+
+#side-menu ul {
+    list-style: none;
+}
+
+#side-menu li {
+    margin-bottom: 1rem;
+}
+
+#side-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+}
+footer{
+padding: 20px 18px;
+margin-top: 10px;
+background-color: #003366;
+color: white;
+display: flex;
+justify-content: center;
+align-items: center;
+font-size: 0.9rem;
+}
+h2{
+color: cadetblue;
+font-size: 1.9rem;
+display: flex;
+justify-content: center;
+</style>
+</head>
+<body>
+ <header id="site-header">
+ <h1 class="site-title">SoftHand Cleaning Service</h1>
+        <!-- Hamburger Icon -->
+        <button id="menu-toggle" aria-label="Open menu">
+            ☰
+        </button>
+    </header>
+
+    <!-- HIDDEN NAVIGATION MENU -->
+    <nav id="side-menu" aria-hidden="true">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="bookingform.html">Booking Form</a></li>
+            <li><a href="apply.html">Apply Now</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+<h2>PORTFOLIO</h2>
+<section class="containerb"> <div class="portfolio-item"> <img src="imageb.png" alt="Kitchen Cleaning"> <div class="overlay"> <h3>Bedroom</h3> <p>Home Cleaning</p> </div> </div> <div class="portfolio-item"> <img src="imageo.png" alt="Kit Cleaning"> <div class="overlay"> <h3>Office space</h3> <p>Commercial Cleaning</p> </div> </div> <div class="portfolio-item"> <img src="imaget.png" alt="Kitchen Cleaning"> <div class="overlay"> <h3>Toilet</h3> <p>Home/commercial Cleaning</p> </div> </div> <div class="portfolio-item"> <img src="imagel.png" alt="Kitchen Cleaning"> <div class="overlay"> <h3>Livig room</h3> <p>Home Cleaning</p> </div> </div> <div class="portfolio-item"> <img src="imageg.png" alt="Kitchen Cleaning"> <div class="overlay"> <h3>Gym</h3> <p> commercial Cleaning</p> </div> </div> </section>
+<footer>&copy; GODWIN O. OMOLADE All Rights Reserved</footer>
+<script src="script.js"></script>
+</body>
+</html>

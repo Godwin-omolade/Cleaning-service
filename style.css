@@ -1,0 +1,584 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+#site-header { 
+position: sticky; 
+top: 0; 
+display: flex; 
+justify-content: space-between; align-items: center; 
+padding: 0.2rem; 
+background-color: #fffaf0; color: cadetblue; 
+z-index: 1003; /* higher than side-menu */ } 
+.site-title { font-size: 1.2rem; 
+} 
+/* Hamburger button */ 
+#menu-toggle { font-size: 1.5rem; 
+background: none; 
+border: none; 
+color: deepblue; 
+cursor: pointer; 
+z-index: 1004; 
+/* highest so it’s clickable always */ 
+position: relative; 
+/* important to use z-index */ 
+} 
+#side-menu { 
+position: fixed; 
+top: 0; 
+right: -260px; 
+width: 180px; 
+background-color: rgba(2, 50, 70, 0.7);
+overflow-y: auto;
+height: 80vh;
+/* FULL SCREEN */
+/* SCROLLABLE */
+ 
+padding: 2rem 1rem; 
+transition: right 0.3s ease; 
+z-index: 2000; 
+/* lower than hamburger and header */ 
+}
+
+
+/* When menu is open */
+#side-menu.open {
+    right: 0;
+}
+
+#side-menu ul {
+    list-style: none;
+}
+
+#side-menu li {
+    margin-bottom: 1rem;
+}
+
+#side-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+}
+.hero {
+    position: relative;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    background-image: url("https://images.unsplash.com/photo-1581578731548-c64695cc6952");
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    overflow: hidden;
+min-height: 500px;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0; /* top:0; right:0; bottom:0; left:0 */
+    background: rgba(2, 6, 23, 0.6); /* semi-transparent dark overlay */
+    z-index: 0; /* sits behind text */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    text-align: center;
+
+    /* Start off to the right, invisible */
+    opacity: 0;
+    transform: translateX(100px); /* 100px right */
+
+    /* Animation */
+    animation: slideFromRight 1s ease forwards;
+}
+
+@keyframes slideFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px); /* start 100px to the right */
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0); /* final position */
+    }
+}
+
+
+.hero-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero-content button {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    border: none;
+    background-color: DarkSeaGreen;
+    color: #020617; /* dark text */
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.hero-content button:hover {
+    background-color: #fffaf0;
+}
+.firstp{
+margin-top: 40px;
+}
+.firstp h2{
+font-size: 1.5rem;
+color: DarkSeaGreen;
+margin-bottom: 10px;
+}
+.firstp p{
+background-color: #fffaf0;
+margin: 5px 3px 10px 3px;
+}
+.firstp {
+  opacity: 0;
+  transform: translateY(20px); /* start slightly down */
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.firstp.visible {
+  opacity: 1;
+  transform: translateY(0); /* slides up */
+}
+
+img {
+  transform: translateX(-100px);
+  opacity: 0;
+  transition: transform 0.7s ease, opacity 0.7s ease;
+}
+
+img.slide-in {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.service {
+  background-color: #003366;
+  color: white;
+  padding: 2rem 1rem;      /* gives space around content */
+  min-height: auto;         /* remove fixed height */
+  height: auto;             /* let it grow with content */
+}
+
+.service h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.service ul {
+  list-style: disc;
+  padding-left: 2rem;
+}
+
+.service ul li {
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.service {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: transform 0.7s ease, opacity 0.7s ease;
+}
+
+.service.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.contact {
+  display: flex;
+	flex-direction: column;
+  justify-content: center; /* center items horizontally */
+  gap: 4rem;              /* space between items */
+  padding: 2rem 1rem;
+}
+
+.contact-item {
+  display: flex;
+  flex-direction: column; /* icon on top, text below */
+  align-items: center;    /* center content */
+  text-align: center;
+}
+
+.contact-item i {
+  font-size: 3rem;       /* big icon */
+  color: #1e3a8a;        /* deep blue */
+  margin-bottom: 0.5rem; /* space between icon and text */
+}
+
+.contact-item p {
+  margin: 0;
+  color: #020617;         /* near-black text */
+  font-size: 1rem;
+}
+/* Projects / Testimonials */
+.projects-scroll {
+  display: flex;
+  overflow-x: auto;                 /* allow user scroll/drag */
+  gap: 16px;
+  padding-bottom: 1rem;
+  -webkit-overflow-scrolling: touch; /* smooth scroll on iOS */
+  cursor: grab;
+}
+
+.projects-scroll:active {
+  cursor: grabbing;
+}
+
+.project-card {
+  flex: 0 0 350px;                  /* fixed width per card */
+  background-color: #003366;
+  border-radius: 8px;
+  padding: 10px;
+  color: white;
+  transform: translateX(100px);     /* start off-screen right */
+  opacity: 0;
+  transition: transform 0.7s ease, opacity 0.7s ease;
+}
+
+
+.hero2 {
+    position: relative; /* needed for ::before positioning */		min-height: auto;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    background-image: url("image3.png");
+    background-size: cover;
+    background-position: center;
+margin-bottom: 20px;
+    color: #fff;
+    overflow: hidden; /* prevents overlay overflow */
+}
+.hero2::before {
+    content: "";
+    position: absolute;
+    inset: 0; /* top:0; right:0; bottom:0; left:0 */
+    background: rgba(2, 6, 23, 0.6); /* semi-transparent dark overlay */
+    z-index: 0; /* sits behind text */
+}
+
+.hero2-content {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    text-align: center;
+
+    }
+.hero2-content p {
+font-size: 1.5rem;
+color: white;
+}
+.hero2-content button{
+font-size: 1.1rem;
+padding: 10px 20px;
+background-color: coral;
+border-radius: 15px;
+color: white;
+font-style: bold;
+}
+.apply {
+  background-color: rgba(2, 50, 70, 0.7);
+  color: white;
+  padding: 2rem 1rem;       /* flexible vertical padding */
+  text-align: center;
+  min-height: 50vh;         /* optional: minimum height */
+}
+
+.apply h3 {
+  font-size: 2rem;
+  margin-bottom: 1rem;      /* space below title */
+}
+
+.apply p {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;    /* space below paragraph */
+  padding: 0 1rem;          /* horizontal padding only */
+}
+
+.apply button {
+  font-size: 1rem;
+  padding: 1rem 2rem;
+  border-radius: 15px;
+  margin: 0;                /* remove fixed large margin */
+}
+
+footer{
+padding: 20px 18px;
+margin-top: 10px;
+background-color: #003366;
+color: white;
+display: flex;
+justify-content: center;
+align-items: center;
+font-size: 0.9rem;
+}
+h1{
+font-size: 2.4rem;
+color: cadetblue;
+text-align: center;
+padding-top: 20px;
+}
+p{
+font-size: 1.0rem;
+margin-top: 10px;
+padding-bottom: 15px;
+font-weight: normal;
+padding-left: 3px;
+}
+h4{
+font-size: 1.0rem;
+padding-bottom: 15px;
+font-weight: normal;
+padding-left: 3px;
+}
+h5{
+font-size: 1.0rem;
+margin-top: 10px;
+padding-bottom: 15px;
+font-weight: normal;
+padding-left: 3px;
+}
+.why{
+background-color: #003366;
+color: white;
+padding: 20px 15px;
+margin-bottom: 10px;
+}
+.why ul{
+list-style: disc;
+    padding-left: 1.5rem;
+}
+.why ul li{
+margin-top: 20px;
+}
+.booking-link{
+text-decoration: none;
+display: flex;
+justify-content: center;
+}
+#booking{
+font-size: 1.1rem;
+padding: 20px 30px;
+background-color: coral;
+color: white;
+}
+form{
+background: #f5f5f5;
+padding: 20px;
+  max-width: 360px;
+  width: 100%;
+  box-shadow: 0 18px 25px
+rgba(0, 0, 0, 0.1);
+}
+label{
+display: block;
+margin-bottom: 6px;
+color: #003366;
+}
+input {
+  width: 95%;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.btn button{
+font-size: 1.0rem;
+padding: 18px 25px;
+display: flex;
+justify-content: center;
+width: 100%;
+background-color: #003366;
+color: white;
+border-radius: 15px;
+}
+.btn {
+  display: flex;
+  gap: 10px;
+}
+
+.btn button {
+  width: 50%;
+}
+.btn button:hover {
+  background: #0056b3;
+  transform: scale(1.02);
+}
+.btn button[type="reset"] {
+  background: #e0e0e0;
+  color: #333;
+  margin-top: 8px;
+}
+
+.btn button[type="reset"]:hover {
+  background: #cfcfcf;
+}
+#country{
+font-size: 1rem;
+}
+#ser{
+font-size: 1.2rem;
+font-weight: normal;
+padding-left: 2px;
+}
+.container {
+  display: grid;
+  gap: 20px;
+  padding: 2rem 1rem;
+
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+}
+
+.box {
+  background: #fffaf0;
+  border: 3px solid #003366;
+  padding: 20px;
+  border-radius: 10px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.box h3 {
+  color: #003366;
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+.box p {
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+.box .btn {
+  align-self: center;
+  padding: 12px 25px;
+  background: coral;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+/* PAGE WRAPPER */
+/* GENERAL PAGE WRAPPER */
+.page-wrapper {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* IMAGES */
+img, .responsive-img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* BOXES (services) */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.box1, .box2, .box3 {
+  width: 100%;
+  max-width: 340px;
+  margin: 10px;
+}
+
+/* CONTACT SECTION */
+.contact {
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* PROJECTS / TESTIMONIALS */
+.projects-scroll {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 16px;
+}
+
+/* MEDIA QUERIES FOR TABLET / DESKTOP */
+@media (min-width: 768px) {
+  /* Boxes side by side */
+  .container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+  .box1, .box2, .box3 {
+    width: calc(33% - 20px);
+    margin: 0;
+  }
+
+  /* Contact items in a row */
+  .contact {
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 2rem;
+  }
+  .contact-item {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+@media (min-width: 1200px) {
+  .page-wrapper {
+    width: 80%;
+  }
+  .hero-content, .hero2-content {
+    max-width: 800px;
+    margin: auto;
+  }
+}
+.container .box:nth-child(1) {
+  justify-content: flex-start;
+}
+
+.container .box:nth-child(2) {
+  justify-content: center;
+}
+
+.container .box:nth-child(3) {
+  justify-content: flex-end;
+}
+
